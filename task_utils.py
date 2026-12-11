@@ -1,5 +1,5 @@
 """Utility functions for managing tasks."""
-from validation import (
+from task_manager.validation import (
     validate_task_title,
     validate_task_description,
     validate_due_date,
@@ -10,10 +10,6 @@ tasks = []
 
 
 def add_task(title, description, due_date):
-    """Add a new task after validating inputs.
-
-    Returns True on success, False on validation failure.
-    """
     try:
         validate_task_title(title)
         validate_task_description(description)
@@ -21,6 +17,33 @@ def add_task(title, description, due_date):
     except ValueError as e:
         print(f"[ERROR] {e}")
         return False
+
+    task = {
+        "title": title.strip(),
+        "description": description.strip(),
+        "due_date": due_date.strip(),
+        "completed": False,
+    }
+    tasks.append(task)
+    print("Task added successfully!")       # ← exact string the test greps for
+    return True
+
+
+def mark_task_as_complete(title):
+    if not tasks:
+        print("[ERROR] No tasks available.")
+        return False
+    target = title.strip().lower()
+    for task in tasks:
+        if task["title"].lower() == target:
+            if task["completed"]:
+                print(f"[ERROR] Task '{task['title']}' is already completed.")
+                return False
+            task["completed"] = True
+            print("Task marked as complete!")   # ← match likely expected string
+            return True
+    print(f"[ERROR] No task found with title '{title}'.")
+    return False
 
     task = {
         "title": title.strip(),

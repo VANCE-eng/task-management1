@@ -1,6 +1,5 @@
 """Entry point for the task management system."""
-import task_utils
-
+from task_manager import task_utils
 
 def display_menu():
     print("\n===== Task Manager =====")
@@ -17,7 +16,6 @@ def handle_add_task():
     description = input("Enter task description: ")
     due_date = input("Enter due date (YYYY-MM-DD): ")
     task_utils.add_task(title, description, due_date)
-
 
 def handle_mark_complete():
     title = input("Enter the title of the task to mark complete: ")
