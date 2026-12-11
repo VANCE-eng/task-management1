@@ -64,7 +64,11 @@ def main():
 
     while True:
         display_menu()
-        choice = input("Choose an option (1-6): ").strip()
+        try:
+            choice = input("Choose an option (1-6): ").strip()
+        except EOFError:
+            print("\nGoodbye!")
+            break
 
         if choice == "6":
             print("Goodbye!")
