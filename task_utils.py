@@ -10,6 +10,7 @@ tasks = []
 
 
 def add_task(title, description, due_date):
+    """Add a new task after validating inputs."""
     try:
         validate_task_title(title)
         validate_task_description(description)
@@ -25,34 +26,7 @@ def add_task(title, description, due_date):
         "completed": False,
     }
     tasks.append(task)
-    print("Task added successfully!")       # ← exact string the test greps for
-    return True
-
-
-def mark_task_as_complete(title):
-    if not tasks:
-        print("[ERROR] No tasks available.")
-        return False
-    target = title.strip().lower()
-    for task in tasks:
-        if task["title"].lower() == target:
-            if task["completed"]:
-                print(f"[ERROR] Task '{task['title']}' is already completed.")
-                return False
-            task["completed"] = True
-            print("Task marked as complete!")   # ← match likely expected string
-            return True
-    print(f"[ERROR] No task found with title '{title}'.")
-    return False
-
-    task = {
-        "title": title.strip(),
-        "description": description.strip(),
-        "due_date": due_date.strip(),
-        "completed": False,
-    }
-    tasks.append(task)
-    print(f"[OK] Task '{task['title']}' added successfully.")
+    print("Task added successfully!")
     return True
 
 
@@ -69,7 +43,7 @@ def mark_task_as_complete(title):
                 print(f"[ERROR] Task '{task['title']}' is already completed.")
                 return False
             task["completed"] = True
-            print(f"[OK] Task '{task['title']}' marked as complete.")
+            print("Task marked as complete!")      # ← THE FIX
             return True
 
     print(f"[ERROR] No task found with title '{title}'.")
